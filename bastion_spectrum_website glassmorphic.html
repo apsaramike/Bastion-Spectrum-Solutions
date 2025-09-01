@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bastion Spectrum Solutions - Clear Spectrum. Clear Communications. Clear Results.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);
+            min-height: 100vh;
+        }
+
+        /* Glassmorphic Base Styles */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Background Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.2) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #10b981;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #10b981, #0ea5e9);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #ffffff;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            z-index: 10;
+        }
+
+        .hero-glass {
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #10b981, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Value Propositions */
+        .value-props {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-props h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ffffff;
+        }
+
+        .props-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .prop-card {
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prop-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981, #0ea5e9, #8b5cf6);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .prop-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .prop-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+        }
+
+        .prop-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #10b981;
+        }
+
+        .prop-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Social Proof */
+        .social-proof {
+            padding: 5rem 2rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .social-proof-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .social-proof h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #ffffff;
+        }
+
+        .proof-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+        }
+
+        .stat-item .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #10b981;
+            display: block;
+        }
+
+        .stat-item .label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 0.5rem;
+        }
+
+        /* Services Preview */
+        .services-preview {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-preview h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ffffff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #0ea5e9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .service-features li {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #ffffff;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .contact-item .icon {
+            font-size: 2.5rem;
+            color: #10b981;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h3 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #10b981;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: #10b981;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                border-radius: 0 0 16px 16px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero-glass {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .props-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .proof-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Bastion Spectrum</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-glass glass">
+                <h1>Clear Spectrum. Clear Communications. Clear Results.</h1>
+                <p>Bastion Spectrum Solutions delivers mission-critical RF optimization and spectrum management services with 20+ years of military precision and commercial efficiency.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn-primary">
+                        📞 Schedule Free Consultation
+                    </a>
+                    <a href="#services" class="btn-secondary">
+                        🔍 View Our Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Propositions -->
+    <section class="value-props fade-in">
+        <h2>Why Choose Bastion Spectrum Solutions?</h2>
+        <div class="props-grid">
+            <div class="prop-card glass">
+                <div class="prop-icon">🛡️</div>
+                <h3>Mission-Critical Reliability</h3>
+                <p>From Alaska's remote sites to combat zones, we've maintained communications when failure wasn't an option. Your spectrum challenges get the same unwavering commitment to excellence.</p>
+            </div>
+            <div class="prop-card glass">
+                <div class="prop-icon">📡</div>
+                <h3>Cutting-Edge Expertise</h3>
+                <p>Starlink integration, tactical data links, multi-band SATCOM systems -- we don't just know legacy systems, we master tomorrow's technology today.</p>
+            </div>
+            <div class="prop-card glass">
+                <div class="prop-icon">🎯</div>
+                <h3>Results-Driven Solutions</h3>
+                <p>Every project delivers measurable improvements: reduced interference, optimized performance, enhanced reliability, and documentation that ensures long-term success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof fade-in">
+        <div class="social-proof-content">
+            <h2>Proven Performance Across Critical Missions</h2>
+            <div class="proof-stats">
+                <div class="stat-item glass">
+                    <span class="number">88+</span>
+                    <span class="label">Remote Site Network Management</span>
+                </div>
+                <div class="stat-item glass">
+                    <span class="number">20+</span>
+                    <span class="label">Years Military & Commercial Experience</span>
+                </div>
+                <div class="stat-item glass">
+                    <span class="number">2024</span>
+                    <span class="label">Current Secret Clearance</span>
+                </div>
+                <div class="stat-item glass">
+                    <span class="number">100%</span>
+                    <span class="label">Mission Success Rate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="services-preview fade-in" id="services">
+        <h2>Comprehensive Spectrum Solutions</h2>
+        <div class="services-grid">
+            <div class="service-card glass">
+                <h3>🔍 RF System Assessments</h3>
+                <p>Comprehensive analysis reports with actionable recommendations for system optimization and compliance verification.</p>
+                <ul class="service-features">
+                    <li>Performance analysis with spectrum utilization reports</li>
+                    <li>Equipment lifecycle and obsolescence planning</li>
+                    <li>Compliance gap analysis (FCC, DoD, industry standards)</li>
+                    <li>Priority-ranked improvement recommendations</li>
+                </ul>
+            </div>
+            <div class="service-card glass">
+                <h3>📡 Starlink & SATCOM Integration</h3>
+                <p>Seamless integration of new satellite technologies with existing infrastructure to maximize performance.</p>
+                <ul class="service-features">
+                    <li>Starlink deployment and VPN tunnel configuration</li>
+                    <li>Hybrid SATCOM network design (LEO/MEO/GEO)</li>
+                    <li>Network performance optimization</li>
+                    <li>Legacy system integration planning</li>
+                </ul>
+            </div>
+            <div class="service-card glass">
+                <h3>🎯 Tactical Data Link Consulting</h3>
+                <p>Expert guidance on complex tactical communication integration for defense and training applications.</p>
+                <ul class="service-features">
+                    <li>Link 16 and SADL system integration</li>
+                    <li>ATAK/WinTAK configuration and optimization</li>
+                    <li>Tactical network architecture design</li>
+                    <li>Training program development</li>
+                </ul>
+            </div>
+            <div class="service-card glass">
+                <h3>🛠️ Technical Training & Workshops</h3>
+                <p>Hands-on learning programs that immediately improve team performance and system understanding.</p>
+                <ul class="service-features">
+                    <li>RF Fundamentals for Non-RF Engineers</li>
+                    <li>Land Mobile Radio Optimization & Troubleshooting</li>
+                    <li>Antenna Systems: Theory to Practice</li>
+                    <li>Spectrum Analysis Techniques</li>
+                </ul>
+            </div>
+            <div class="service-card glass">
+                <h3>📞 Remote Consultation</h3>
+                <p>Fast, actionable solutions to urgent RF challenges with same-day response capabilities.</p>
+                <ul class="service-features">
+                    <li>System integration troubleshooting</li>
+                    <li>Vendor selection and procurement guidance</li>
+                    <li>Technical documentation review</li>
+                    <li>Emergency interference resolution</li>
+                </ul>
+            </div>
+            <div class="service-card glass">
+                <h3>📋 Frequency Management</h3>
+                <p>Detailed analysis and proven solutions to spectrum conflicts and frequency coordination challenges.</p>
+                <ul class="service-features">
+                    <li>RF interference investigation and root cause analysis</li>
+                    <li>Frequency coordination for new installations</li>
+                    <li>Spectrum analyzer-based performance audits</li>
+                    <li>VSWR and Return Loss optimization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact fade-in" id="contact">
+        <div class="contact-content">
+            <h2>Ready to Optimize Your Spectrum?</h2>
+            <p>Schedule your free 30-minute RF assessment consultation and discover how we can eliminate interference, enhance performance, and ensure mission success.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item glass">
+                    <div class="icon">📧</div>
+                    <h3>Email</h3>
+                    <p>info@bastionspectrum.com</p>
+                </div>
+                <div class="contact-item glass">
+                    <div class="icon">📞</div>
+                    <h3>Phone</h3>
+                    <p>(907) 360-4433<br>
+                    <small>Weekdays 6-9 PM PT<br>Weekends 8 AM-6 PM PT</small></p>
+                </div>
+                <div class="contact-item glass">
+                    <div class="icon">🏢</div>
+                    <h3>Location</h3>
+                    <p>Tacoma, Washington 98422<br>
+                    <small>Serving Greater Pacific Northwest</small></p>
+                </div>
+                <div class="contact-item glass">
+                    <div class="icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <p><a href="https://linkedin.com/in/michael-nolen-34a0299" target="_blank">Connect with us</a></p>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">📅 Book Free Consultation</a>
+                <a href="#" class="btn-secondary">📋 Request Project Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-dark">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Bastion Spectrum Solutions</h4>
+                <p>Mission-critical RF optimization and spectrum management services with military precision and commercial efficiency.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <p><a href="#services">RF System Assessments</a></p>
+                <p><a href="#services">Starlink Integration</a></p>
+                <p><a href="#services">Tactical Data Links</a></p>
+                <p><a href="#services">Technical Training</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>Email: info@bastionspectrum.com</p>
+                <p>Phone: (907) 360-4433</p>
+                <p>Location: Tacoma, WA</p>
+            </div>
+            <div class="footer-section">
+                <h4>Credentials</h4>
+                <p>Secret Security Clearance (2024)</p>
+                <p>CCNA, CompTIA Security+, Linux+</p>
+                <p>20+ Years Military & Commercial</p>
+                <p>USMC Veteran</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bastion Spectrum Solutions LLC. All rights reserved. | Defending Your Spectrum, Delivering Your Mission</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu after clicking
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effects to cards
+        document.querySelectorAll('.prop-card, .service-card, .stat-item, .contact-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Initialize animations on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.fade-in').forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('visible');
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
